@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const importBtn = document.getElementById('import-btn');
     const importFile = document.getElementById('import-file');
     const statusMessage = document.getElementById('status-message');
+    const sortOrderSelect = document.getElementById('sort-order-select');
+    const compactToggle = document.getElementById('compact-toggle');
 
     // --- Utility to show messages ---
     function showStatus(text, isError = false) {
@@ -24,6 +26,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     debugToggle.addEventListener('change', async (e) => {
         await chrome.storage.local.set({ debugMode: e.target.checked });
+    });
+
+    // --- Popup display settings: default sort order and compact mode ---
+    const { sortOrder = 'added-asc', compactMode = false } = await chrome.storage.local.get(['sortOrder', 'compactMode']);
+    sortOrderSelect.value = sortOrder;
+    compactToggle.checked = compactMode;
+
+    sortOrderSelect.addEventListener('change', async (e) => {
+        await chrome.storage.local.set({ sortOrder: e.target.value });
+    });
+
+    compactToggle.addEventListener('change', async (e) => {
+        await chrome.storage.local.set({ compactMode: e.target.checked });
     });
 
     // --- 2. Export Setup ---
