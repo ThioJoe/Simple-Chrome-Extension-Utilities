@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const newScriptCodeEl = document.getElementById('new-script-code');
     const scriptListEl = document.getElementById('script-list');
     const errorMessageEl = document.getElementById('error-message');
+    const sortSelect = document.getElementById('sort-select');
+    let sortOrder = 'added-asc'; // Replaced by the default from Extension Options when the popup opens
 
     // Edit Modal Elements
     const editModal = document.getElementById('edit-modal');
@@ -49,6 +51,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /**
+     * Returns the scripts in the selected sort order. Storage keeps them in the order they were added.
+     * @param {Array} scripts - The scripts in storage order.
+     * @returns {Array} - The scripts to display, in order.
+     */
+    const sortScripts = (scripts) => {
+        if (sortOrder === 'added-desc') {
+            return [...scripts].reverse();
+        }
+        if (sortOrder === 'name') {
+            return [...scripts].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+        }
+        return scripts;
+    };
+
+    /**
      * Renders all scripts from storage into the UI.
      */
     const renderScripts = async () => {
@@ -60,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        scripts.forEach(script => {
+        sortScripts(scripts).forEach(script => {
             const scriptDiv = document.createElement('div');
             scriptDiv.className = 'script-item';
             scriptDiv.dataset.id = script.id;
@@ -265,7 +282,19 @@ document.addEventListener('DOMContentLoaded', () => {
         editModal.classList.add('hidden');
         scriptIdToEdit = null;
     });
+    sortSelect.addEventListener('change', () => {
+        sortOrder = sortSelect.value;
+        renderScripts();
+    });
 
-    renderScripts();
+    // Load the display settings from Extension Options, then show the list
+    chrome.storage.local.get(['sortOrder', 'compactMode']).then((settings) => {
+        if ([...sortSelect.options].some(option => option.value === settings.sortOrder)) {
+            sortOrder = settings.sortOrder;
+        }
+        sortSelect.value = sortOrder;
+        document.body.classList.toggle('compact', !!settings.compactMode);
+        renderScripts();
+    });
 });
 

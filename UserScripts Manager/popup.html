@@ -91,6 +91,41 @@
             text-align: center;
             min-height: 1.25rem; /* Prevents layout shift */
         }
+        .error-message:empty {
+            display: none; /* Takes no space until there's an error to show */
+        }
+
+        /* Installed Scripts header with the sort dropdown */
+        .list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .list-header .subtitle {
+            margin: 0;
+        }
+        .sort-control {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.8125rem;
+            color: #6b7280;
+        }
+        .sort-select {
+            font: inherit;
+            color: #374151;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.25rem 0.375rem;
+            cursor: pointer;
+        }
+        .sort-select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px #c7d2fe;
+        }
 
         /* Script list */
         #script-list > *:not(:last-child) {
@@ -174,6 +209,34 @@
             transform: translateX(1rem);
         }
 
+        /* Compact mode (Extension Options): smaller rows in the script list */
+        body.compact #script-list > *:not(:last-child) {
+            margin-bottom: 0.25rem;
+        }
+        body.compact .script-item {
+            padding: 0.375rem 0.625rem;
+        }
+        body.compact .actions-container {
+            gap: 0.625rem;
+        }
+        body.compact .edit-btn svg, body.compact .delete-btn svg {
+            height: 1rem;
+            width: 1rem;
+        }
+        body.compact .toggle-container {
+            width: 2rem;
+        }
+        body.compact .toggle-label {
+            height: 1.125rem;
+        }
+        body.compact .toggle-label::before {
+            width: 0.875rem;
+            height: 0.875rem;
+        }
+        body.compact .toggle-checkbox:checked + .toggle-label::before {
+            transform: translateX(0.875rem);
+        }
+
         /* Edit Modal Styles */
         .hidden { display: none !important; }
         .modal-overlay {
@@ -243,7 +306,17 @@
 
         <!-- Script List -->
         <div>
-            <h2 class="subtitle">Installed Scripts</h2>
+            <div class="list-header">
+                <h2 class="subtitle">Installed Scripts</h2>
+                <label class="sort-control">
+                    Sort:
+                    <select id="sort-select" class="sort-select">
+                        <option value="added-asc">Oldest first</option>
+                        <option value="added-desc">Newest first</option>
+                        <option value="name">Name (A–Z)</option>
+                    </select>
+                </label>
+            </div>
             <div id="script-list">
                 <p class="description" style="text-align: center; padding: 1rem 0;">No scripts installed yet.</p>
             </div>

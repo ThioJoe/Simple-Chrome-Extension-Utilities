@@ -74,6 +74,24 @@
         .toggle-checkbox:checked + .toggle-label { background-color: #4f46e5; }
         .toggle-checkbox:checked + .toggle-label:before { transform: translateX(1rem); }
 
+        /* Dropdown Styles */
+        .select {
+            font: inherit;
+            font-size: 0.875rem;
+            color: #374151;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.5rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px #c7d2fe;
+        }
+
         /* Button Styles */
         .button-group {
             display: flex;
@@ -124,6 +142,31 @@
         </span>
         <label class="toggle-container">
             <input type="checkbox" id="debug-toggle" class="toggle-checkbox">
+            <span class="toggle-label"></span>
+        </label>
+    </div>
+
+    <!-- Default Sort Order -->
+    <div class="setting-row">
+        <span>
+            <strong>Default Sort Order</strong><br>
+            <small style="color: #6b7280;">How the popup orders installed scripts when it opens</small>
+        </span>
+        <select id="sort-order-select" class="select">
+            <option value="added-asc">Date added (oldest first)</option>
+            <option value="added-desc">Date added (newest first)</option>
+            <option value="name">Name (A–Z)</option>
+        </select>
+    </div>
+
+    <!-- Compact Mode -->
+    <div class="setting-row">
+        <span>
+            <strong>Compact Mode</strong><br>
+            <small style="color: #6b7280;">Smaller rows in the popup's list of installed scripts</small>
+        </span>
+        <label class="toggle-container">
+            <input type="checkbox" id="compact-toggle" class="toggle-checkbox">
             <span class="toggle-label"></span>
         </label>
     </div>
